@@ -83,6 +83,63 @@ curl -X POST "http://127.0.0.1:8000/detect-voice" \
 
 - `main.py` — API server
 - `.gitignore` — ignores virtualenvs, temp, IDE files
+- `render.yaml` — Render deployment configuration
+- `aptfile` — System dependencies for Render
+
+## Deployment on Render
+
+### Quick Deploy
+
+1. **Push to GitHub**: Ensure your code is pushed to a GitHub repository
+
+2. **Create Web Service on Render**:
+   - Go to [Render Dashboard](https://dashboard.render.com/)
+   - Click "New +" → "Web Service"
+   - Connect your GitHub repository: `Dharunprakash02/VoxIntel`
+   - Configure the following settings:
+
+### Render Configuration
+
+| Setting | Value |
+|---------|-------|
+| **Name** | `VoxIntel` (or your preferred name) |
+| **Region** | `Oregon (US West)` |
+| **Branch** | `main` |
+| **Runtime** | `Python 3` |
+| **Build Command** | `pip install -r requirements.txt` |
+| **Start Command** | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+
+### Environment Variables
+
+Add the following environment variable in Render:
+
+| Key | Value | Notes |
+|-----|-------|-------|
+| `API_KEY` | `<your-secret-key>` | Generate a secure random string |
+| `PYTHON_VERSION` | `3.11.0` | Optional, specifies Python version |
+
+> **Note**: Render will automatically set the `PORT` environment variable.
+
+### System Dependencies
+
+The `aptfile` in the root directory tells Render to install `ffmpeg` automatically. No additional configuration needed.
+
+### After Deployment
+
+1. Your API will be available at: `https://voxintel.onrender.com` (or your chosen name)
+2. Test the API:
+   ```bash
+   curl -X POST "https://voxintel.onrender.com/detect-voice" \
+     -H "x-api-key: YOUR_API_KEY" \
+     -F "file=@/path/to/audio.aac"
+   ```
+3. Access API docs at: `https://voxintel.onrender.com/docs`
+
+### Important Notes
+
+- **Free Tier**: Services on the free tier spin down after 15 minutes of inactivity. First request after inactivity may take 30-60 seconds.
+- **API Key Security**: Never commit your production API key to the repository. Always use Render's environment variables.
+- **Logs**: View logs in the Render dashboard under your service's "Logs" tab.
 
 ---
-Created to help set up and run the project locally.
+Created to help set up and run the project locally and deploy to Render.

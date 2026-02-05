@@ -1,7 +1,6 @@
 fastapi
-uvicorn
+uvicorn[standard]
 librosa
 numpy
 python-multipart
 soundfile
-ffmpeg

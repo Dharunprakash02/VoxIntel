@@ -19,7 +19,7 @@ app = FastAPI(
 # -----------------------------
 # API Key (change this)
 # -----------------------------
-API_KEY = "YOUR_SECRET_API_KEY"
+API_KEY = os.getenv("API_KEY", "YOUR_SECRET_API_KEY")
 
 # -----------------------------
 # Root Endpoint (prevents 404)
